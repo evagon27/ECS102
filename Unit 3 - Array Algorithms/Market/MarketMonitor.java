@@ -21,7 +21,7 @@ public class MarketMonitor {
     }
 
     public void processTick(double price) {
-
+        
     }
 
     public String toString() {
