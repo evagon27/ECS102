@@ -9,7 +9,7 @@ public class MarketRunner {
                 market.processTick(price);
                 System.out.println(market);
                 Thread.sleep(5000);
-                count ++;
+                count++;
             }
         }
         catch (Exception e) {
