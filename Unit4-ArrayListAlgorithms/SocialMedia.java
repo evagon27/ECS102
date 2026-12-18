@@ -1,10 +1,7 @@
 import java.util.*;
-import java.io.*;
-import java.io.File;
-import java.io.FileNotFoundException;
 
 public class SocialMedia {
-    private ArrayList<String> posts;
+    private static ArrayList<String> posts;
 
     public SocialMedia(String filename) {
         posts = FileOperator.getStringData(filename);
@@ -13,23 +10,26 @@ public class SocialMedia {
     public int postsWithLength(int minLength) {
         int count = 0;
 
-        for(String post : posts) {
-            if(post.length() >= minLength) {
+        for (String post : posts) {
+            if (post.length() >= minLength) {
                 count++;
             }
         }
+
         return count;
     }
 
-    public ArrayList<String> postsWithHastag(String hashtag) {
-        ArrayList<String> result = new ArrayList<>();
+    public ArrayList<String> postsWithHashtag(String hashtag) {
+        String tag = "#" + hashtag;
+        ArrayList<String> matches = new ArrayList<String>();
 
         for (String post : posts) {
-            if (post.toLowerCase().indexOf(hashtag) >= 0) {
-                result.add(post);
+            if (post.toLowerCase().indexOf(hashtag.toLowerCase()) >= 0) {
+                matches.add(post);
             }
         }
-        return result;
+
+        return matches;
     }
 
     public static void main(String[] args) {
@@ -37,9 +37,9 @@ public class SocialMedia {
         SocialMedia s2 = new SocialMedia("sample2.txt");
         System.out.println(s1.postsWithLength(50));
         System.out.println(s1.postsWithLength(70));
-        System.out.println(s1.postsWithHastag("Java"));
+        System.out.println(s1.postsWithHashtag("Java"));
         System.out.println(s2.postsWithLength(80));
-        System.out.println(s2.postsWithHastag("Marvel"));
-        System.out.println(s2.postsWithHastag("EndGame"));
+        System.out.println(s2.postsWithHashtag("Marvel"));
+        System.out.println(s2.postsWithHashtag("EndgameHype"));
     }
 }
